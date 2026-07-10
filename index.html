@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlfonOS — Sistema de Presentación de Casos Clínicos DED</title>
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --wine: #5C0E33;
+      --wine2: #781A3F;
+      --purple: #942192;
+      --yellow: #FFFB00;
+      --off: #FAFAFA;
+      --gray: #696A73;
+      --panelbg: #1c1c1f;
+      --panelbg2: #242428;
+      --accent: #B23A66;
+      --text: #e8e8ec;
+      --text-muted: #8a8a90;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #000;
+      border-bottom: 2px solid var(--wine);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+    header .divider-v {
+      width: 3px;
+      height: 36px;
+      background: var(--wine);
+      border-radius: 2px;
+    }
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+    header h1 span { color: #e7b8cf; font-weight: 400; font-size: 15px; }
+    .badge {
+      background: var(--wine);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0e0008 0%, #1a0010 40%, #0c0c0d 100%);
+      border-bottom: 1px solid #2a0018;
+      padding: 64px 32px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(92,14,51,.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .hero h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .hero h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--wine);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      transition: background .15s, transform .1s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--wine2); transform: translateY(-1px); }
+    .btn-primary svg { flex-shrink: 0; }
+
+    /* ── MAIN GRID ── */
+    main {
+      flex: 1;
+      padding: 48px 32px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #2a2a30;
+    }
+
+    /* ── CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--panelbg);
+      border: 1px solid #2a2a32;
+      border-radius: 12px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .15s, background .15s, transform .1s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--wine);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s;
+    }
+    .card:hover { border-color: var(--accent); background: var(--panelbg2); transform: translateY(-2px); }
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(92,14,51,.35);
+      border: 1px solid rgba(178,58,102,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .card-icon svg { color: var(--accent); }
+    .card h3 { font-size: 15px; font-weight: 700; color: #fff; }
+    .card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; flex: 1; }
+    .card .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin-top: 4px;
+    }
+    .card .card-meta svg { opacity: .7; }
+
+    /* ── SLIDES OVERVIEW ── */
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .slide-chip {
+      background: var(--panelbg2);
+      border: 1px solid #2a2a32;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .slide-chip .num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .slide-chip .info { flex: 1; }
+    .slide-chip .info strong { display: block; font-size: 12px; color: #fff; margin-bottom: 2px; }
+    .slide-chip .info span { font-size: 11px; color: var(--text-muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #000;
+      border-top: 1px solid #1a1a1e;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer p { font-size: 12px; color: var(--text-muted); }
+    footer p strong { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      header { padding: 12px 16px; }
+      .hero { padding: 40px 16px 36px; }
+      main { padding: 32px 16px; }
+      footer { padding: 16px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo-area">
+      <div class="divider-v"></div>
+      <h1>AlfonOS <span>— Sistema de Presentación Clínica</span></h1>
+    </div>
+    <span class="badge">DED</span>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <p class="eyebrow">CETCO S.A · Proyecto AlfonOS</p>
+    <h2>Presentaciones de<br><em>Casos Clínicos</em> Dentales</h2>
+    <p>Genera, personaliza y exporta presentaciones profesionales de casos clínicos en formato de láminas. Edita datos del paciente, fotografías clínicas y diagnóstico en tiempo real.</p>
+    <a class="btn-primary" href="caso_clinico_DED.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+      </svg>
+      Abrir Caso Clínico DED
+    </a>
+  </section>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- Acceso rápido -->
+    <p class="section-title">Acceso rápido</p>
+    <div class="cards">
+
+      <a class="card" href="caso_clinico_DED.html">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h3>Caso Clínico DED</h3>
+        <p>Sistema completo de edición y presentación con 6 láminas clínicas. Soporta carga de fotografías, exportación PDF y guardado de datos en JSON.</p>
+        <div class="card-meta">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          Abrir presentación
+        </div>
+      </a>
+
+      <div class="card" style="cursor:default; opacity:.55;">
+        <div class="card-icon" style="background:rgba(40,40,50,.5); border-color:#2a2a32;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3 style="color:#666;">Próximamente</h3>
+        <p style="color:#444;">Nuevas plantillas de casos clínicos en desarrollo.</p>
+        <div class="card-meta" style="color:#444;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          No disponible
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Láminas incluidas -->
+    <p class="section-title">Láminas incluidas en el caso DED</p>
+    <div class="slides-grid">
+      <div class="slide-chip">
+        <span class="num">1</span>
+        <div class="info">
+          <strong>Presentación</strong>
+          <span>Portada con paciente y doctor</span>
+        </div>
+      </div>
+      <div class="slide-chip">
+        <span class="num">2</span>
+        <div class="info">
+          <strong>Anamnesis</strong>
+          <span>Motivo, antecedentes y hábitos</span>
+        </div>
+      </div>
+      <div class="slide-chip">
+        <span class="num">3</span>
+        <div class="info">
+          <strong>Sonrisa Facial</strong>
+          <span>Frontal y 45° — 3 fotografías</span>
+        </div>
+      </div>
+      <div class="slide-chip">
+        <span class="num">4</span>
+        <div class="info">
+          <strong>Sonrisa Canteada</strong>
+          <span>Análisis facial canteado</span>
+        </div>
+      </div>
+      <div class="slide-chip">
+        <span class="num">5</span>
+        <div class="info">
+          <strong>Plano Rickets</strong>
+          <span>Análisis labial y N/S</span>
+        </div>
+      </div>
+      <div class="slide-chip">
+        <span class="num">6</span>
+        <div class="info">
+          <strong>Diagnóstico</strong>
+          <span>Diagnóstico definitivo facial estético</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p><strong>AlfonOS</strong> · CETCO S.A · Sistema de Presentación de Casos Clínicos DED</p>
+    <p>© <script>document.write(new Date().getFullYear())</script> CETCO S.A · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
